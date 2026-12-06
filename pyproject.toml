@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-fusion-engine"
+version = "2.0.0"
+description = "Hybrid, memory-adaptive quantum simulation, PQC auditing, and FinTech optimization engine."
+readme = "QuantumFusion/README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "qiskit>=1.0.0",
+    "qiskit-aer>=0.14.0",
+    "cirq>=1.3.0",
+    "numpy>=1.26.0",
+    "psutil>=5.9.0",
+    "numba>=0.60.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "matplotlib>=3.9.0"]
+gpu = ["cupy-cuda12x>=13.0.0"]
+ibm = ["qiskit-ibm-runtime>=0.20.0"]
+
+[project.scripts]
+qfe = "QuantumFusion.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["QuantumFusion*"]
