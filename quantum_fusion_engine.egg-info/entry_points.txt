@@ -1,0 +1,2 @@
+[console_scripts]
+qfe = QuantumFusion.__main__:main
